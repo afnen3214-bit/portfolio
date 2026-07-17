@@ -5,308 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Afnan Mastour Alotibi | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --purple:#6C5CE7;
-    --plum:#4834A6;
-    --pink:#F783C0;
-    --bg-a:#F6F4FC;
-    --bg-b:#EFE9FB;
-    --ink:#2D3436;
-    --muted:#8b8fa3;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    min-height:100vh;
-    font-family:'Inter', sans-serif;
-    color:var(--ink);
-    text-align:center;
-    background:
-      radial-gradient(600px 300px at 85% -5%, #E9E1FB 0%, transparent 60%),
-      radial-gradient(700px 380px at -10% 10%, #FCE8F3 0%, transparent 55%),
-      linear-gradient(180deg, var(--bg-a), var(--bg-b));
-    background-attachment:fixed;
-  }
-
-  .container{
-    max-width:780px;
-    margin:0 auto;
-    padding:70px 24px 60px;
-  }
-
-  .avatar{
-    width:96px;height:96px;
-    border-radius:50%;
-    margin:0 auto 22px;
-    display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg, var(--purple), var(--pink));
-    box-shadow:0 12px 30px rgba(108,92,231,0.35);
-    font-family:'Poppins', sans-serif;
-    font-weight:800;
-    font-size:1.5rem;
-    color:#fff;
-    animation:pop-in .7s cubic-bezier(.22,1,.36,1) both;
-  }
-
-  h1{
-    font-family:'Poppins', sans-serif;
-    font-weight:800;
-    font-size:clamp(2rem, 5.5vw, 2.7rem);
-    margin:0 0 8px;
-    background:linear-gradient(90deg, var(--plum), var(--purple));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation:fade-up .7s ease-out .12s both;
-  }
-
-  .role{
-    font-family:'Inter', sans-serif;
-    font-weight:500;
-    font-size:1rem;
-    color:var(--purple);
-    letter-spacing:0.02em;
-    margin:0 0 18px;
-    animation:fade-up .7s ease-out .2s both;
-  }
-
-  .contact-bar{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    margin-bottom:44px;
-    animation:fade-up .7s ease-out .26s both;
-  }
-  .contact-bar a, .contact-bar span{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:#fff;
-    border:1px solid rgba(108,92,231,0.15);
-    color:var(--plum);
-    text-decoration:none;
-    font-size:0.85rem;
-    padding:8px 14px;
-    border-radius:999px;
-    box-shadow:0 6px 16px rgba(108,92,231,0.08);
-    transition:transform .2s ease, box-shadow .2s ease;
-  }
-  .contact-bar a:hover{
-    transform:translateY(-2px);
-    box-shadow:0 10px 22px rgba(108,92,231,0.18);
-  }
-
-  .box{
-    background:#fff;
-    padding:32px 34px;
-    margin:0 auto 44px;
-    max-width:640px;
-    border-radius:20px;
-    box-shadow:0 15px 35px rgba(108,92,231,0.12);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-  }
-  .box p{
-    margin:0;
-    font-size:1.05rem;
-    line-height:1.9;
-    color:var(--ink);
-  }
-
-  section{margin-bottom:50px;}
-  .section-title{
-    font-family:'Poppins', sans-serif;
-    font-weight:600;
-    font-size:1.3rem;
-    color:var(--plum);
-    margin:0 0 24px;
-  }
-
-  .edu-card{
-    background:#fff;
-    max-width:640px;
-    margin:0 auto;
-    border-radius:18px;
-    padding:24px 28px;
-    box-shadow:0 10px 26px rgba(108,92,231,0.1);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-  }
-  .edu-card .uni{
-    font-family:'Poppins', sans-serif;
-    font-weight:700;
-    color:var(--plum);
-    font-size:1.1rem;
-  }
-  .edu-card .meta{
-    color:var(--muted);
-    font-size:0.9rem;
-    margin-top:6px;
-  }
-
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-    gap:16px;
-    max-width:640px;
-    margin:0 auto;
-  }
-  .skill-group{
-    background:#fff;
-    border-radius:16px;
-    padding:20px 20px;
-    box-shadow:0 8px 22px rgba(108,92,231,0.10);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-  }
-  .skill-group h3{
-    font-family:'Poppins', sans-serif;
-font-size:0.95rem;
-    color:var(--purple);
-    margin:0 0 10px;
-  }
-  .skill-group p{
-    margin:0;
-    font-size:0.9rem;
-    color:var(--ink);
-    line-height:1.7;
-  }
-
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
-    gap:16px;
-    max-width:680px;
-    margin:0 auto;
-  }
-  .card{
-    background:#fff;
-    border-radius:16px;
-    padding:22px 18px;
-    box-shadow:0 8px 22px rgba(108,92,231,0.10);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-    transition:transform .25s ease, box-shadow .25s ease;
-  }
-  .card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 14px 28px rgba(108,92,231,0.2);
-  }
-  .card .emoji{font-size:1.5rem; display:block; margin-bottom:8px;}
-  .card h4{
-    font-family:'Poppins', sans-serif;
-    font-size:1rem;
-    color:var(--plum);
-    margin:0 0 6px;
-  }
-  .card p{margin:0; font-size:0.88rem; color:var(--muted); line-height:1.6;}
-
-  .list-box{
-    max-width:640px;
-    margin:0 auto;
-    background:#fff;
-    border-radius:18px;
-    box-shadow:0 10px 26px rgba(108,92,231,0.1);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-    overflow:hidden;
-  }
-  .list-box .item{
-    padding:16px 24px;
-    border-bottom:1px solid rgba(108,92,231,0.08);
-    font-size:0.95rem;
-  }
-  .list-box .item:last-child{border-bottom:none;}
-  .list-box .item .title{color:var(--plum); font-weight:500;}
-  .list-box .item .org{color:var(--muted); font-size:0.85rem;}
-
-  .volunteer-item{
-    max-width:640px;
-    margin:0 auto 16px;
-    background:#fff;
-    border-radius:16px;
-    padding:20px 24px;
-    box-shadow:0 8px 22px rgba(108,92,231,0.10);
-    border:1px solid rgba(108,92,231,0.08);
-    text-align:left;
-  }
-  .volunteer-item .role{
-    color:var(--plum);
-    font-weight:600;
-    font-size:1rem;
-    display:block;
-    margin-bottom:4px;
-  }
-  .volunteer-item .period{
-    color:var(--muted);
-    font-size:0.82rem;
-    display:block;
-    margin-bottom:8px;
-  }
-  .volunteer-item p{margin:0; font-size:0.92rem; color:var(--ink);}
-
-  .lang-row{
-    display:flex;
-    justify-content:center;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .lang-chip{
-    background:#fff;
-    border-radius:999px;
-    padding:10px 22px;
-    box-shadow:0 6px 16px rgba(108,92,231,0.08);
-    border:1px solid rgba(108,92,231,0.12);
-    font-size:0.9rem;
-  }
-  .lang-chip b{color:var(--plum);}
-
-  footer{
-    margin-top:60px;
-    font-size:0.8rem;
-    color:var(--muted);
-  }
-  footer a{color:var(--purple); text-decoration:none;}
-
-  @keyframes fade-up{
-    from{opacity:0; transform:translateY(14px);}
-    to{opacity:1; transform:translateY(0);}
-  }
-  @keyframes pop-in{
-    from{opacity:0; transform:scale(.8);}
-    to{opacity:1; transform:scale(1);}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .avatar, h1, .role, .contact-bar{animation:none;}
-    .card, .contact-bar a{transition:none;}
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--plum);
-    outline-offset:3px;
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="container">
+<div class="hero">
+  <p class="comment">// hello world</p>
+  <h1 class="hero-title">Hi, I'm <span class="highlight">Afnan Mastour Alotibi</span></h1>
+  <p class="tagline">
+    Computer Science student passionate about AI and web development —
+    I like turning ideas into software that actually works.
+  </p>
 
-  <div class="avatar">AA</div>
-  <h1>Afnan Mastour Alotibi</h1>
-  <p class="role">Computer Science Student · Passionate about Web Development & AI</p>
+  <a href="#projects" class="btn">View projects</a>
 
-  <div class="contact-bar">
-    <a href="mailto:afnen3214@gmail.com">📧 afnen3214@gmail.com</a>
-    <span>📍 Taif, Saudi Arabia</span>
-    <a href="tel:+966502045513">📞 +966502045513</a>
-    <a href="https://www.linkedin.com/in/afnan-m-alotibi-19619b384" target="_blank" rel="noopener">🔗 LinkedIn</a>
-    <a href="https://x.com/cniuol" target="_blank" rel="noopener">✖️ X</a>
+  <div class="socials">
+    <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.35-3.87-1.35-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.08.78 2.17v3.22c0 .3.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/afnan-m-alotibi-19619b384" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+    </a>
+    <a href="https://x.com/cniuol" target="_blank" rel="noopener" aria-label="X">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2H21.5l-7.3 8.34L22.8 22h-6.72l-5.26-6.88L4.78 22H1.5l7.8-8.92L1.2 2h6.9l4.75 6.3L18.24 2zm-1.18 18h1.86L7 4H5.02l12.04 16z"/></svg>
+    </a>
   </div>
+</div>
 
-  <div class="box">
+<div class="container" id="projects">
+
+  <div class="box" data-reveal>
     <p>
       I'm Afnan Mastour Alotibi, a Computer Science student passionate about
       web development and AI. Experienced in building web applications and
@@ -316,18 +45,15 @@ font-size:0.95rem;
     </p>
   </div>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Education</h2>
     <div class="edu-card">
-X (formerly Twitter)
-Afnan (@cniuol) on X
-CS Student at TU | member at @PaicTaifUni& @RoboticsEngClub| Passionate about Programming and Al
-<div class="uni">Bachelor's Degree in Computer Science — Taif University</div>
+      <div class="uni">Bachelor's Degree in Computer Science — Taif University</div>
       <div class="meta">Taif, Saudi Arabia &nbsp;·&nbsp; Expected Graduation: 2027</div>
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Skills</h2>
     <div class="skills-grid">
       <div class="skill-group">
@@ -349,28 +75,28 @@ CS Student at TU | member at @PaicTaifUni& @RoboticsEngClub| Passionate about Pr
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Projects</h2>
     <div class="cards">
       <div class="card">
-        <span class="emoji">💻</span>
         <h4>Web Development</h4>
         <p>Developed responsive websites using HTML, CSS, and JavaScript</p>
       </div>
       <div class="card">
-        <span class="emoji">📱</span>
         <h4>Application Development</h4>
-        <p>Built functional web applications to solve practical problems</p>
+GitHub
+GitHub · Change is constant. GitHub keeps you ahead.
+Join the world's most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community bu...
+<p>Built functional web applications to solve practical problems</p>
       </div>
       <div class="card">
-        <span class="emoji">🎨</span>
         <h4>UI/UX Design</h4>
         <p>Designed user interfaces focused on usability and interaction</p>
       </div>
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Certificates</h2>
     <div class="list-box">
       <div class="item"><span class="title">Application Development</span> — <span class="org">Nywtk</span></div>
@@ -383,7 +109,7 @@ CS Student at TU | member at @PaicTaifUni& @RoboticsEngClub| Passionate about Pr
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Volunteering</h2>
     <div class="volunteer-item">
       <span class="role">Content & Digital Marketing Member — Programming & AI Club, Taif University</span>
@@ -397,7 +123,7 @@ CS Student at TU | member at @PaicTaifUni& @RoboticsEngClub| Passionate about Pr
     </div>
   </section>
 
-  <section>
+  <section data-reveal>
     <h2 class="section-title">Languages</h2>
     <div class="lang-row">
       <div class="lang-chip"><b>Arabic</b> — Native</div>
@@ -410,6 +136,19 @@ CS Student at TU | member at @PaicTaifUni& @RoboticsEngClub| Passionate about Pr
     <a href="mailto:afnen3214@gmail.com">afnen3214@gmail.com</a>
   </footer>
 </div>
+
+<script>
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
